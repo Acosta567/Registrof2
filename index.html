@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Aspirantes — Colegio de Policía Filial 2</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section id="login-view" class="login-wrapper">
+    <div class="login-card">
+      <div class="filial-badge">FILIAL 2</div>
+      <div class="login-emblem">
+        <img src="assets/escudo-colepol.jpg" alt="Escudo Colegio de Policía Sgto. Aydte. José Merlo Saravia" />
+      </div>
+      <h1 class="login-title">COLEGIO DE POLICÍA</h1>
+      <p class="login-subtitle">Sgto. Aydte. José Merlo Saravia • Filial 2</p>
+      <p class="login-caption">Sistema Interactivo de Registro y Control Disciplinario de Aspirantes</p>
+
+      <form id="login-form" class="login-form" autocomplete="off">
+        <div class="field-group">
+          <label for="login-user">Usuario</label>
+          <input type="text" id="login-user" name="username" placeholder="Ingrese su usuario" required />
+        </div>
+        <div class="field-group">
+          <label for="login-pass">Contraseña</label>
+          <input type="password" id="login-pass" name="password" placeholder="Ingrese su contraseña" required />
+        </div>
+        <div id="login-error" class="alert-error hidden" role="alert">
+          Credenciales incorrectas. Verifique usuario y contraseña.
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Iniciar Sesión</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <img src="assets/escudo-colepol.jpg" alt="Escudo Filial 2" class="topbar-logo" />
+        <div>
+          <div class="topbar-title-row">
+            <span class="topbar-title">Registro de Aspirantes</span>
+            <span class="pill-filial">FILIAL 2</span>
+          </div>
+          <p class="topbar-sub">Colegio de Policía “Sgto. Aydte. José Merlo Saravia”</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="btn-notificaciones" class="btn-icon-notif" title="Notificaciones (+500h menos de franco)">
+          <span aria-hidden="true">🔔</span>
+          <span>Alertas</span>
+          <span id="notif-badge" class="notif-badge">0</span>
+        </button>
+        <button type="button" id="btn-logout" class="btn btn-ghost">Cerrar Sesión</button>
+      </div>
+    </header>
+
+    <nav class="toolbar" aria-label="Acciones principales">
+      <button type="button" class="nav-tile active" data-tab="agregar">
+        <span class="nav-icon" aria-hidden="true">➕</span>
+        <span class="nav-label">Agregar Aspirante</span>
+      </button>
+      <button type="button" class="nav-tile" data-tab="ver">
+        <span class="nav-icon" aria-hidden="true">👥</span>
+        <span class="nav-label">Ver Aspirantes</span>
+      </button>
+      <button type="button" class="nav-tile" data-tab="buscar">
+        <span class="nav-icon" aria-hidden="true">🔍</span>
+        <span class="nav-label">Buscar Aspirante</span>
+      </button>
+      <button type="button" class="nav-tile" data-tab="conducta">
+        <span class="nav-icon" aria-hidden="true">⚖️</span>
+        <span class="nav-label">Conducta y Disciplina</span>
+      </button>
+      <button type="button" class="nav-tile" data-tab="notificaciones">
+        <span class="nav-icon" aria-hidden="true">🚨</span>
+        <span class="nav-label">Notificaciones (+500h)</span>
+      </button>
+    </nav>
+
+    <main class="main-content">
+      <section class="stats-grid" aria-label="Indicadores generales">
+        <article class="stat-card">
+          <span class="stat-label">Total Aspirantes</span>
+          <strong id="stat-total" class="stat-value">0</strong>
+        </article>
+        <article class="stat-card stat-good">
+          <span class="stat-label">Buena Conducta</span>
+          <strong id="stat-good" class="stat-value">0</strong>
+        </article>
+        <article class="stat-card stat-bad">
+          <span class="stat-label">Indisciplinados</span>
+          <strong id="stat-bad" class="stat-value">0</strong>
+        </article>
+        <article class="stat-card stat-alert">
+          <span class="stat-label">Superan 500h Franco</span>
+          <strong id="stat-over500" class="stat-value">0</strong>
+        </article>
+      </section>
+
+      <section id="tab-agregar" class="panel active">
+        <div class="panel-header">
+          <div>
+            <h2 id="form-heading">Registrar Nuevo Aspirante</h2>
+            <p class="panel-desc">Complete los datos personales, fotografía desde archivo y sanciones disciplinarias (límite de alerta: 500 horas menos de franco).</p>
+          </div>
+          <button type="button" id="btn-cancel-edit" class="btn btn-secondary hidden">Cancelar Edición</button>
+        </div>
+
+        <form id="aspirante-form" class="aspirante-form">
+          <input type="hidden" id="edit-id" value="" />
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="nombre">Nombre *</label>
+              <input type="text" id="nombre" required placeholder="Ej. Carlos Alberto" />
+            </div>
+
+            <div class="field-group">
+              <label for="apellido">Apellido *</label>
+              <input type="text" id="apellido" required placeholder="Ej. Benítez Gómez" />
+            </div>
+
+            <div class="field-group">
+              <label for="edad">Edad *</label>
+              <input type="number" id="edad" min="16" max="50" required placeholder="Ej. 21" />
+            </div>
+
+            <div class="field-group">
+              <label for="cedula">Cédula *</label>
+              <input type="text" id="cedula" required placeholder="Ej. 5.432.198" />
+            </div>
+
+            <div class="field-group">
+              <label for="residencia">Residencia *</label>
+              <input type="text" id="residencia" required placeholder="Ej. Encarnación, Itapúa" />
+            </div>
+
+            <div class="field-group">
+              <label for="telefono">Número de Teléfono *</label>
+              <input type="tel" id="telefono" required placeholder="Ej. 0981 123 456" />
+            </div>
+
+            <div class="field-group">
+              <label for="tel-padre">Número de Teléfono del Padre *</label>
+              <input type="tel" id="tel-padre" required placeholder="Ej. 0982 234 567" />
+            </div>
+
+            <div class="field-group">
+              <label for="tel-madre">Número de Teléfono de la Madre *</label>
+              <input type="tel" id="tel-madre" required placeholder="Ej. 0983 345 678" />
+            </div>
+
+            <div class="field-group full-width">
+              <label for="comisaria">Comisaría Jurisdiccional *</label>
+              <input type="text" id="comisaria" required placeholder="Ej. Comisaría 1ª — Encarnación" />
+            </div>
+
+            <div class="field-group full-width">
+              <label for="foto-input">Foto del Aspirante (Solo archivo desde el dispositivo) *</label>
+              <div class="photo-uploader">
+                <input
+                  type="file"
+                  id="foto-input"
+                  accept="image/png,image/jpeg,image/webp,image/gif"
+                />
+                <span class="photo-hint">Solo se admite selección de archivos desde el dispositivo (no se activa la cámara).</span>
+                <div id="foto-preview-box" class="foto-preview-box hidden">
+                  <img id="foto-preview" src="" alt="Vista previa de fotografía del aspirante" />
+                  <button type="button" id="btn-clear-foto" class="btn btn-danger-outline btn-sm">Quitar Foto</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sanctions-box">
+            <div class="sanctions-header">
+              <div>
+                <h3>Registro de Sanciones</h3>
+                <p class="panel-desc">Especifique el artículo, el texto de la sanción y las horas menos de franco. Se calcula automáticamente el total acumulado.</p>
+              </div>
+              <div class="sanctions-total-pill">
+                <span>Total Horas Menos de Franco:</span>
+                <strong id="form-total-horas">0 h</strong>
+              </div>
+            </div>
+
+            <div class="sanction-entry-grid">
+              <div class="field-group">
+                <label for="sancion-articulo">Artículo</label>
+                <input type="text" id="sancion-articulo" placeholder="Ej. Art. 42 Inc. b" />
+              </div>
+              <div class="field-group">
+                <label for="sancion-horas">Horas menos de franco</label>
+                <input type="number" id="sancion-horas" min="1" step="1" placeholder="Ej. 120" />
+              </div>
+              <div class="field-group full-width">
+                <label for="sancion-texto">Texto de la Sanción</label>
+                <input type="text" id="sancion-texto" placeholder="Describa el motivo y texto reglamentario de la sanción" />
+              </div>
+              <div class="field-group full-width">
+                <button type="button" id="btn-add-sancion" class="btn btn-secondary">+ Agregar Sanción</button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Artículo</th>
+                    <th>Texto de la Sanción</th>
+                    <th>Horas menos de franco</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="form-sanciones-tbody">
+                  <tr class="empty-row">
+                    <td colspan="4">No hay sanciones cargadas para este registro.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-save-aspirante" class="btn btn-primary">Guardar Aspirante</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="tab-ver" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Nómina Completa de Aspirantes</h2>
+            <p class="panel-desc">Visualice todos los aspirantes registrados, su estado disciplinario y horas acumuladas menos de franco.</p>
+          </div>
+        </div>
+        <div id="list-todos" class="cards-grid"></div>
+      </section>
+
+      <section id="tab-buscar" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Buscar Aspirante</h2>
+            <p class="panel-desc">Busque por nombre, apellido, cédula, residencia o comisaría jurisdiccional.</p>
+          </div>
+        </div>
+        <div class="search-bar">
+          <input type="search" id="search-general" placeholder="Escriba nombre, apellido, cédula o comisaría..." />
+          <button type="button" id="btn-clear-search-general" class="btn btn-ghost">Limpiar</button>
+        </div>
+        <div id="list-busqueda-general" class="cards-grid"></div>
+      </section>
+
+      <section id="tab-conducta" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Clasificación por Conducta</h2>
+            <p class="panel-desc">Aspirantes divididos entre <strong>BUENA CONDUCTA</strong> (verde) e <strong>INDISCIPLINADO</strong> (rojo), con buscador independiente en cada apartado.</p>
+          </div>
+        </div>
+
+        <div class="conducta-split">
+          <div class="conducta-column good-col">
+            <div class="conducta-col-header">
+              <h3 class="status-good-text">BUENA CONDUCTA</h3>
+              <span id="count-buena-conducta" class="count-tag tag-good">0</span>
+            </div>
+            <div class="search-bar compact">
+              <input type="search" id="search-buena-conducta" placeholder="Buscar en Buena Conducta (nombre, cédula, comisaría)..." />
+            </div>
+            <div id="list-buena-conducta" class="cards-list-vertical"></div>
+          </div>
+
+          <div class="conducta-column bad-col">
+            <div class="conducta-col-header">
+              <h3 class="status-bad-text">INDISCIPLINADO</h3>
+              <span id="count-indisciplinados" class="count-tag tag-bad">0</span>
+            </div>
+            <div class="search-bar compact">
+              <input type="search" id="search-indisciplinados" placeholder="Buscar en Indisciplinados (nombre, cédula, comisaría)..." />
+            </div>
+            <div id="list-indisciplinados" class="cards-list-vertical"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-notificaciones" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Notificaciones — Límite de 500 Horas Menos de Franco</h2>
+            <p class="panel-desc">Aspirantes que superan las <strong>500 horas</strong> acumuladas menos de franco.</p>
+          </div>
+        </div>
+        <div id="list-notificaciones" class="cards-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Detalle del Aspirante</h3>
+        <button type="button" id="btn-close-modal" class="btn-close" aria-label="Cerrar">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
